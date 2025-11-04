@@ -1,0 +1,87 @@
+openapi: 3.0.0
+info:
+  title: Employee Check-in System API
+  version: 1.0.0
+
+paths:
+  /api/employees:
+    post:
+      summary: Register new employee
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeRegistration'
+    
+  /api/attendance/check-in:
+    post:
+      summary: Record employee check-in
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInRequest'
+
+  /api/attendance/check-out:
+    post:
+      summary: Record employee check-out
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckOutRequest'
+
+components:
+  schemas:
+    EmployeeRegistration:
+      type: object
+      required:
+        - employeeId
+        - fullName
+        - department
+        - email
+      properties:
+        employeeId:
+          type: string
+        fullName:
+          type: string
+        department:
+          type: string
+        email:
+          type: string
+          format: email
+
+    CheckInRequest:
+      type: object
+      required:
+        - employeeId
+        - latitude
+        - longitude
+      properties:
+        employeeId:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double
+
+    CheckOutRequest:
+      type: object
+      required:
+        - employeeId
+        - latitude
+        - longitude
+      properties:
+        employeeId:
+          type: string
+        latitude:
+          type: number
+          format: double
+        longitude:
+          type: number
+          format: double

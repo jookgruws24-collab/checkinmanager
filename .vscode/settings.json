@@ -9,6 +9,26 @@
     "chat.tools.terminal.autoApprove": {
         ".specify/scripts/bash/": true,
         ".specify/scripts/powershell/": true
-    }
+    },
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": true
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "prettier.singleQuote": true,
+    "prettier.trailingComma": "es5",
+    "files.eol": "\n",
+    "sqltools.connections": [
+        {
+            "name": "Development DB",
+            "driver": "PostgreSQL",
+            "server": "localhost",
+            "port": 5432,
+            "database": "checkinapp_dev",
+            "username": "postgres"
+        }
+    ],
+    "jest.autoRun": "off",
+    "jest.enableCodeLens": true
 }
 
